@@ -12,7 +12,7 @@ https://github.com/user-attachments/assets/8eb655b2-ed7f-4a4b-b5c0-49e1ea44827b
 A PCB was designed in KiCad and built in hardware to drive a 12 V motor in forward and reverse directions using 20 kHz PWM. Dual BTN9990LV ICs (`U1` and `U2`) sit at the core of the PCB, receiving signals from an STM32H743 module. This project validates bidirectional motor drive, high-current layout, signal routing, and ADC current sensing.
 
 ## Design Motivation
-This version builds on an earlier [NE555-based simple motor driver PCB](https://github.com/omarafif-ee/555-pwm-dc-motor-controller), which could only drive a motor in one direction with speed control provided by manually turning a potentiometer. The dual BTN9990LV ICs allow bidirectional rotation at much higher current while incorporating additional features such as full programmability, built-in current sensing, and fault shutoff. Moreover, reliability and performance are vastly improved going from a single-layer to a 2-layer PCB with SMD components, via stitching, and copper pours.
+This version builds on my earlier [NE555-based simple motor driver PCB](https://github.com/omarafif-ee/555-pwm-dc-motor-controller), which could only drive a motor in one direction with speed control provided by manually turning a potentiometer. The dual BTN9990LV ICs allow bidirectional rotation at much higher current while incorporating additional features such as full programmability, built-in current sensing, and fault shutoff. Moreover, reliability and performance are vastly improved going from a single-layer to a 2-layer PCB with SMD components, via stitching, and copper pours.
 
 ## Design Specifications
 
