@@ -2,7 +2,11 @@
 
 ![Assembled 12 V Bidirectional Motor Driver PCB](Media/pcb_top.png)
 
-**[Demo Video: Bring-Up, Bidirectional PWM & Stall Test](https://youtu.be/LwgVnz5iHmI)**
+
+https://github.com/user-attachments/assets/8eb655b2-ed7f-4a4b-b5c0-49e1ea44827b
+
+
+**[Demo Video: Setup, Bidirectional PWM & Stall Test](https://youtu.be/LwgVnz5iHmI)**
 
 ## Introduction
 A PCB was designed in KiCad and built in hardware to drive a 12 V motor in forward and reverse directions using 20 kHz PWM. Dual BTN9990LV ICs (`U1` and `U2`) sit at the core of the PCB, receiving signals from an STM32H743 module. This project validates bidirectional motor drive, high-current layout, signal routing, and ADC current sensing.
@@ -41,8 +45,8 @@ Initially, a 10 A continuous design was targeted. Hence, wide copper pours were 
 
 For fabrication, a 1064 nm fiber laser was used to etch traces, unmask pads, and drill holes. UV-curable solder mask was applied after etching. All necessary vias were hand-stitched, and SMD components were hand-soldered with the help of a microscope. *(Note: The `OUT_A` and `OUT_B` pour vias were not stitched for testing, as the low current draw of the test motor did not necessitate both copper layers.)*
 
-![Unsoldered bottom layer (B.Cu) right after laser fabrication](Media/pcb_bottom.png)
-*Unsoldered bottom layer (`B.Cu`) immediately after laser fabrication.*
+![Unsoldered bottom layer right after laser fabrication](Media/pcb_bottom.png)
+*Unsoldered bottom layer immediately after laser fabrication.*
 
 ## Programming
 An STM32H743 module programmed in C (HAL) using STM32CubeIDE controls the driver. `TIM2` generates a 20 kHz PWM signal on `PA0` (`IN_A`) and `PA1` (`IN_B`), while `PB0` drives the shared enable pin (`INH`). The code cycles through forward, a 300 ms coast, and reverse, initially running the motor at 50% duty cycle. For current monitoring, `ADC1` reads `IS_A` (`PA2`) and `IS_B` (`PA3`) using 32-sample averaging and a 387.5-cycle sampling time. Measured zero-load offsets are subtracted to account for the BTN9990LV baseline current-sense offset, and any reading above 3.0 V triggers an automatic coast shutoff. The current state and live milliamps are streamed every 100 ms over USB-C Virtual COM Port for monitoring and plotting on a PC.
@@ -59,8 +63,8 @@ Next, the `JGB37-520` motor was connected to screw terminal `J2`, running smooth
 
 The motor was then run at 100% duty cycle. Briefly clamping the shaft with pliers produced a sharp, immediate spike on the live Serial Plotter while the 12 V rail remained steady, reaching a peak stall current of 1.765 A.
 
-![Serial Plotter showing 1.765 A stall current spike at 100% duty cycle](Media/serial_plotter.png)
-*Serial Plotter capturing the 1.765 A mechanical stall spike at 100% duty cycle.*
+![Serial Plotter output](Media/serial_plotter.png)
+*Serial Plotter output.*
 
 ## Future Improvements
 * Stitch the remaining `OUT_A` and `OUT_B` thermal vias to allow the board to be tested under heavier continuous loads, such as an RS-775 motor.
